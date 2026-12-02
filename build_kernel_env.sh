@@ -58,10 +58,10 @@ systemd-nspawn -D arm64 --resolv-conf=replace-host --as-pid2 sudo apt-get -y dis
 systemd-nspawn -D arm64 --resolv-conf=replace-host --as-pid2 sudo apt-get -y install build-essential gcc-aarch64-linux-gnu bison \
 debootstrap libssl-dev kmod cpio xz-utils fakeroot flex rsync \
 device-tree-compiler zstd python3 wget \
-python-is-python3 fdisk bc debhelper python3-pyelftools python3-setuptools \
-python3-pkg-resources swig libfdt-dev libpython3-dev \
+python-is-python3 fdisk bc debhelper python3-pyelftools \
+swig libfdt-dev libpython3-dev \
 git fakeroot build-essential ncurses-dev \
-libelf-dev libgnutls28-dev libdw-dev
+libelf-dev libgnutls28-dev libdw-dev python3-libfdt
 #cp -r patch arm64
 echo "\n##################      systemd-nspawn  END     #######################\n"
 
