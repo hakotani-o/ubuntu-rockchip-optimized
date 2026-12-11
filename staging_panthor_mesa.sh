@@ -64,10 +64,10 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.7-1ubuntu1/mesa_26.2.7.orig.tar.xz
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.7-1ubuntu1/mesa_26.2.7.orig.tar.xz.asc
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.7-1ubuntu1/mesa_26.2.7-1ubuntu1.debian.tar.xz
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.7-1ubuntu1/mesa_26.2.7-1ubuntu1.dsc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-1ubuntu1/mesa_26.2.8.orig.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-1ubuntu1/mesa_26.2.8.orig.tar.xz.asc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-1ubuntu1/mesa_26.2.8-2ubuntu1.debian.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-1ubuntu1/mesa_26.2.8-2ubuntu1.dsc
 
 dpkg-source -x mesa_26.2.7-1ubuntu1.dsc
 cd mesa-26.2.7
