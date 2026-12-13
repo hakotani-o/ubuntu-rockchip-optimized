@@ -10,6 +10,7 @@ sudo apt-get install -y build-essential devscripts dpkg-dev fakeroot wget equivs
     docutils-common libudev-dev python3-docutils python3-roman-numerals \
     libpaper-utils python3-pil sgml-base xml-core
 
+# https://launchpad.net/ubuntu/+source/libdrm
 export DEBEMAIL="user@gmail.com"
 export DEBFULLNAME="Panthor Builder"
 export DEB_CFLAGS_APPEND=" -O3 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve -fno-plt"
@@ -64,6 +65,8 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
+
+# https://launchpad.net/ubuntu/+source/mesa
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8.orig.tar.xz
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8.orig.tar.xz.asc
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8-2ubuntu1.debian.tar.xz
