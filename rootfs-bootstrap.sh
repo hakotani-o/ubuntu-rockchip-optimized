@@ -172,7 +172,7 @@ systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 linux-version list
 
 # chromium
 mkdir -p $1/etc/chromium.d/
-echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=AcceleratedVideoDecoder,V4l2VideoDecode --disable-features=UseChromeOSDirectVideoDecoder"' > $1/etc/chromium.d/opi5-v4l2
+echo 'export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --enable-features=AcceleratedVideoDecoder,V4l2VideoDecoder --disable-features=UseChromeOSDirectVideoDecoder --ozone-platform-hint=auto --enable-gpu-rasterization --enable-zero-copy --ignore-gpu-blocklist --show-component-extension-options --no-default-browser-check --disable-pings --media-router=0"' > $1/etc/chromium.d/opi5-v4l2
 
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 sudo apt-get -y autoremove
