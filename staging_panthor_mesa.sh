@@ -67,10 +67,10 @@ sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
 
 # https://launchpad.net/ubuntu/+source/mesa
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8.orig.tar.xz
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8.orig.tar.xz.asc
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8-2ubuntu1.debian.tar.xz
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.2.8-2ubuntu1/mesa_26.2.8-2ubuntu1.dsc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2.orig.tar.xz.asc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2.orig.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2-2ubuntu1.debian.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2-2ubuntu1.dsc
 
 dpkg-source -x mesa_26.2.8-2ubuntu1.dsc
 cd mesa-26.2.8
