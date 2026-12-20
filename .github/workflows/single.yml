@@ -31,7 +31,7 @@ jobs:
            mesa_source: ${{ github.event.inputs.mesa_source }}
         run: |
           mkdir -p build/overlay build/kernel build/images
-          cp *.sh build
+          cp *.sh *.patch build
           cp my-add.txt build/overlay
           cd build
           chmod +x *.sh
