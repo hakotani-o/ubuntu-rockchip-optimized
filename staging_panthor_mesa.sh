@@ -8,9 +8,8 @@ set -x
 sudo apt-get update
 sudo apt-get install -y build-essential devscripts dpkg-dev fakeroot wget equivs \
     docutils-common libudev-dev python3-docutils python3-roman-numerals \
-    libpaper-utils python3-pil sgml-base xml-core
+    libpaper-utils python3-pil sgml-base xml-core doxygen graphviz xmlto xsltproc mdbook 
 
-# https://launchpad.net/ubuntu/+source/libdrm
 export DEBEMAIL="user@gmail.com"
 export DEBFULLNAME="Panthor Builder"
 export DEB_CFLAGS_APPEND=" -O3 -mcpu=cortex-a76.cortex-a55+crypto+dotprod+nosve -fno-plt"
@@ -37,15 +36,90 @@ cd ..
 rm -f *build-deps*.deb
 sudo dpkg -i *.deb
 cp *.deb /
+cd ..
 
 echo "------------------ LIBDRM 2.4.134 -----------------------"
 ls -l /*libdrm*.deb
 echo "---------------------------------------------------------"
 
 # ==========================================
+# venus-protocol
+# 
+# ==========================================
+rm -rf venus-protocol && mkdir venus-protocol && cd venus-protocol
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/venus-protocol/1.1.3-1/venus-protocol_1.1.3-1.dsc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/venus-protocol/1.1.3-1/venus-protocol_1.1.3.orig.tar.gz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/venus-protocol/1.1.3-1/venus-protocol_1.1.3-1.debian.tar.xz
+
+dpkg-source -x venus-protocol_1.1.3-1.dsc
+cd venus-protocol-1.1.3 
+mk-build-deps -t "apt-get -y"
+dpkg -i venus-protocol-build-deps_1.1.3-1_all.deb 
+
+mk-build-deps -t "apt-get -y"
+DEB_BUILD_OPTIONS="noautodbgsym" dpkg-buildpackage -us -uc -b
+cd ..
+dpkg -i venus-protocol-dev_1.1.3-1_arm64.deb
+cp venus-protocol-dev_1.1.3-1_arm64.deb /
+cd ..
+
+
+
+# ==========================================
+# wayland 1.25.0
+# https://launchpad.net/ubuntu/+source/wayland/1.25.0-2
+# ==========================================
+
+rm -rf wayland && mkdir wayland && cd wayland
+
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland/1.25.0-2/wayland_1.25.0-2.dsc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland/1.25.0-2/wayland_1.25.0.orig.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland/1.25.0-2/wayland_1.25.0.orig.tar.xz.asc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland/1.25.0-2/wayland_1.25.0-2.debian.tar.xz
+
+dpkg-source -x wayland_1.25.0-2.dsc
+cd wayland-1.25.0
+mk-build-deps -t "apt-get -y"
+dpkg -i wayland-build-deps_1.25.0-2_all.deb
+
+mk-build-deps -t "apt-get -y"
+DEB_BUILD_OPTIONS="noautodbgsym" dpkg-buildpackage -us -uc -b
+cd ..
+dpkg -i libwayland-*_1.25.0-2_arm64.deb
+cp libwayland-*_1.25.0-2_arm64.deb /
+cd ..
+
+
+
+# ==========================================
+# wayland-protocols
+# https://launchpad.net/ubuntu/+source/wayland-protocols/1.50-1
+# ==========================================
+
+rm -rf wayland-protocol && mkdir wayland-protocol && cd wayland-protocol
+
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland-protocols/1.50-1/wayland-protocols_1.50-1.dsc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland-protocols/1.50-1/wayland-protocols_1.50.orig.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland-protocols/1.50-1/wayland-protocols_1.50.orig.tar.xz.asc
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/wayland-protocols/1.50-1/wayland-protocols_1.50-1.debian.tar.xz
+
+dpkg-source -x wayland-protocols_1.50-1.dsc
+cd wayland-protocols-1.50
+mk-build-deps -t "apt-get -y"
+dpkg -i wayland-protocols-build-deps_1.50-1_all.deb 
+
+mk-build-deps -t "apt-get -y"
+DEB_BUILD_OPTIONS="noautodbgsym" dpkg-buildpackage -us -uc -b
+cd ..
+dpkg -i wayland-protocols_1.50-1_all.deb
+cp wayland-protocols_1.50-1_all.deb /
+cd ..
+
+
+# ==========================================
 # 3. mesa-26.2.4 のビルド (Panthor特化)
 # ==========================================
-cd ..
+
 WORK_DIR="panthor-mesa-build"
 rm -rf "$WORK_DIR" && mkdir -p "$WORK_DIR" && cd "$WORK_DIR"
 
@@ -60,22 +134,21 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
     glslang-tools spirv-tools spirv-tools-dev libglvnd-core-dev libvulkan-dev \
     libpng-dev libdisplay-info-dev libva-dev flatbuffers-compiler libflatbuffers-dev \
     libxtensor-dev nlohmann-json3-dev xtl-dev valgrind \
-    bindgen cbindgen rustc rustfmt venus-protocol-dev
+    bindgen cbindgen rustc rustfmt
 
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
     librust-rustc-hash-2-dev librust-syn-dev llvm-22-dev llvm-spirv-22
 
-# https://launchpad.net/ubuntu/+source/mesa
-wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2.orig.tar.xz.asc
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2.orig.tar.xz
+wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2.orig.tar.xz.asc
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2-2ubuntu1.debian.tar.xz
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/mesa/26.3.2-2ubuntu1/mesa_26.3.2-2ubuntu1.dsc
 
-dpkg-source -x mesa_26.2.8-2ubuntu1.dsc
-cd mesa-26.2.8
+dpkg-source -x mesa_26.3.2-2ubuntu1.dsc
+cd mesa-26.3.2
 mk-build-deps -t "apt-get -y"
-dpkg -i mesa-build-deps_26.2.8-2ubuntu1_arm64.deb
+dpkg -i mesa-build-deps_26.3.2-2ubuntu1_arm64.deb
 
 mesa_version="$(cat VERSION)"
 echo "mesa_version=$mesa_version"
@@ -92,6 +165,8 @@ if [ -d "src/vulkan/drivers/panvk" ]; then VULKAN="panvk"; else VULKAN="panfrost
 sed -i "s/-Dvulkan-drivers=.*/-Dvulkan-drivers=${VULKAN},swrast /" debian/rules
 sed -i 's/-Dllvm=enabled/-Dllvm=disabled/g' debian/rules
 sed -i 's|usr/share/drirc.d/;|usr/share/drirc.d/ 2>/dev/null \|\| true;|g' debian/rules
+# 26.3.2 HAKO
+sed -i "s|rm debian/tmp/usr/bin/amdgpu_list_devices|#rm debian/tmp/usr/bin/amdgpu_list_devices|" debian/rules
 
 # ダミーパッケージと Vulkan 指示書の調整
 echo "README.rst usr/share/doc/mesa-common-dev/" > debian/mesa-drm-shim.install
