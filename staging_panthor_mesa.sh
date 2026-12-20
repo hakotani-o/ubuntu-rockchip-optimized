@@ -60,7 +60,7 @@ sudo apt-get install -y debhelper ninja-build meson pkg-config python3-mako \
     glslang-tools spirv-tools spirv-tools-dev libglvnd-core-dev libvulkan-dev \
     libpng-dev libdisplay-info-dev libva-dev flatbuffers-compiler libflatbuffers-dev \
     libxtensor-dev nlohmann-json3-dev xtl-dev valgrind \
-    bindgen cbindgen rustc rustfmt
+    bindgen cbindgen rustc rustfmt venus-protocol-dev
 
 sudo apt-get -y install directx-headers-dev libclang-22-dev libclang-cpp22-dev \
     libclc-22 libclc-22-dev libllvmspirvlib-22-dev librust-paste-dev \
