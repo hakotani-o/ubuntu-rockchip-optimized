@@ -178,6 +178,11 @@ CONFIG_VIDEO_ROCKCHIP_VDEC=m    # 既存：VPU デコーダー（H.264/H.265/VP9
 CONFIG_DRM_ACCEL=y
 CONFIG_DRM_ACCEL_ROCKET=m
 
+# GPU PERFORMANCE
+CONFIG_PM_DEVFREQ=y
+CONFIG_DEVFREQ_GOV_PERFORMANCE=y
+CONFIG_DEVFREQ_GOV_SIMPLE_ONDEMAND=y
+
 # -------------------------------------------------------------
 # Chromium ハードウェアデコード向け追加
 # -------------------------------------------------------------
