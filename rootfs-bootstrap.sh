@@ -133,10 +133,12 @@ sed -i 's/#ADD_EXTRA_GROUPS=.*/ADD_EXTRA_GROUPS=1/g' $1/etc/adduser.conf
 
 
 # kernel
-mkdir $1/kkk && rm -f overlay/libdrm-dev_*.deb overlay/libegl1-mesa-dev_*.deb overlay/libgbm-dev_*.deb && \
-rm -f overlay/libgl1-mesa-dev_*.deb overlay/libgles2-mesa-dev_*.deb overlay/mesa-common-dev_*.deb && \
-rm -f overlay/mesa-opencl-icd_*.deb overlay/mesa-teflon-delegate_*.deb overlay/mesa-drm-shim_*.deb && \
-rm -f overlay/libdrm-tests_*.deb && cp overlay/*.deb $1/kkk && cp -r kernel $1/kkk
+mkdir $1/kkk && cp overlay/*.deb $1/kkk && \
+cp -r kernel $1/kkk
+rm -f $1/kkk/libdrm-dev_*.deb $1/kkk/libegl1-mesa-dev_*.deb $1/kkk/libgbm-dev_*.deb && \
+rm -f $1/kkk/libgl1-mesa-dev_*.deb $1/kkk/libgles2-mesa-dev_*.deb $1/kkk/mesa-common-dev_*.deb && \
+rm -f $1/kkk/mesa-opencl-icd_*.deb $1/kkk/mesa-teflon-delegate_*.deb $1/kkk/mesa-drm-shim_*.deb && \
+rm -f $1/kkk/libdrm-tests_*.deb
 
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 sudo /bin/bash -c "sudo apt-get -y purge \$(dpkg --list | grep -Ei 'linux-image|linux-headers|linux-modules|linux-rockchip' | awk '{ print \$2 }')"
 systemd-nspawn -D $1 --resolv-conf=replace-host --as-pid2 sudo /bin/bash -c "cd kkk && sudo dpkg -i *.deb && sudo dpkg -i kernel/*.deb"
