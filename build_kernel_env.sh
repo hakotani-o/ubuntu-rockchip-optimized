@@ -83,7 +83,7 @@ if [ $4 == "kernel" ]; then
 cp build-kernel.sh arm64
 cp ??.txt arm64
 cp hym8563.patch arm64
-cp overlay/my-add.txt arm64
+cp my-add.txt arm64
 chmod +x arm64/build-kernel.sh
 
 systemd-nspawn -D arm64 \
