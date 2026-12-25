@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir -p build/overlay build/kernel build/images
           cp *.sh *.patch build
+          cp ??.txt build
           cp my-add.txt build/overlay
           cd build
           chmod +x *.sh
