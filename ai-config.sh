@@ -1124,7 +1124,8 @@ sed -i '/^CONFIG_NET_VENDOR_BROCADE=/d' config
 sed -i '/^CONFIG_NET_VENDOR_TI=/d' config
 sed -i '/^CONFIG_AMD_XGBE=/d' config
 sed -i '/^CONFIG_NET_XGENE=/d' config
-sed -i '/^CONFIG_NET_VENDOR_REALTEK=y/d' config
+# REALTEK need
+### sed -i '/^CONFIG_NET_VENDOR_REALTEK=y/d' config
 sed -i '/^CONFIG_NET_VENDOR_MOTORCOMM=y/d' config
 sed -i '/^CONFIG_NET_VENDOR_ASIX=/d' config
 
