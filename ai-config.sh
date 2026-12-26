@@ -1062,7 +1062,6 @@ sed -i '/^CONFIG_DVB_DUMMY_FE=/d' config
 
 
 ############### Net Vendor ####################
-sed -i '/^CONFIG_NET_VENDOR_SYNOPSYS=y/d' config
 sed -i '/^CONFIG_NET_VENDOR_3COM=/d' config
 sed -i '/^CONFIG_NET_VENDOR_ACTIONS=/d' config
 sed -i '/^CONFIG_NET_VENDOR_ADAPTEC=/d' config
