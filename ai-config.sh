@@ -1,8 +1,7 @@
 #!/bin/bash
 set -eE
 
-sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
-sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
+
 sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
 sed -i '/^CONFIG_MMC_USHC=/d' config
@@ -1138,7 +1137,6 @@ sed -i '/^CONFIG_AMD_XGBE=/d' config
 sed -i '/^CONFIG_NET_XGENE=/d' config
 # REALTEK need
 ### sed -i '/^CONFIG_NET_VENDOR_REALTEK=y/d' config
-sed -i '/^CONFIG_NET_VENDOR_MOTORCOMM=y/d' config
 sed -i '/^CONFIG_NET_VENDOR_ASIX=/d' config
 
 sed -i '/^CONFIG_WLAN_VENDOR_INTEL=/d' config
@@ -1457,7 +1455,6 @@ sed -i '/^CONFIG_REGULATOR_TPS6586X=/d' config
 sed -i '/^CONFIG_RC_CORE=/d' config
 
 sed -i '/^CONFIG_MEDIA_CEC_SUPPORT=/d' config
-sed -i '/^CONFIG_MEDIA_SUPPORT_FILTER=y/d' config
 sed -i '/^CONFIG_MEDIA_SUBDRV_AUTOSELECT=/d' config
 
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
@@ -2002,7 +1999,6 @@ sed -i '/^CONFIG_STK8BA50=/d' config
 # Analog to digital converters
 # not need
 #
-sed -i '/^CONFIG_ROCKCHIP_SARADC=y/d' config
 sed -i '/^CONFIG_AD_SIGMA_DELTA=/d' config
 # CONFIG_AD4000 is not set
 # CONFIG_AD4030 is not set
