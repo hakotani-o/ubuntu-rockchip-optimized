@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eE
 
-ed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
+sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
@@ -42,7 +42,8 @@ sed -i '/^CONFIG_BCM87XX_PHY/d' config
 sed -i '/^CONFIG_MICROCHIP_PHY/d' config
 
 # 1. システムコール・リスト操作・デバッグ系の実行時オーバーヘッドを排除
-sed -i '/^CONFIG_AUDIT=/d' config
+#### Ubuntu need dont delete.
+#### sed -i '/^CONFIG_AUDIT=/d' config
 sed -i '/^CONFIG_DEBUG_LIST=/d' config
 sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DEBUG_MISC=/d' config
@@ -63,14 +64,14 @@ sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 #   ./scripts/config --disable ACPI
 
 # 4. RK3588（ARMv8.2）に物理搭載されていないARMv8.5+拡張機能をオフ
-sed -i '/^CONFIG_ARM64_MTE=d/' config
-sed -i '/^CONFIG_ARM64_SME=d/' config
-sed -i '/^CONFIG_ARM64_GCS=d/' config
+sed -i '/^CONFIG_ARM64_MTE=/d' config
+sed -i '/^CONFIG_ARM64_SME=/d' config
+sed -i '/^CONFIG_ARM64_GCS=/d' config
 
 # 5. セキュリティ緩和策（Spectre/KPTI等）のオーバーヘッドをカーネルレベルで解除
 # ※通常のセキュリティ保護を残したい場合は、この行だけ外してextlinux.conf側で調整
 #してください
-sed -i '/CONFIG_CPU_MITIGATIONS=d/' config
+sed -i '/CONFIG_CPU_MITIGATIONS=/d' config
 
 # 1. メモリ・プリエンプト・リストの重いデバッグ検査を完全停止（効果絶大）
 sed -i '/CONFIG_DEBUG_VM=/d' config
@@ -92,7 +93,6 @@ sed -i '/CONFIG_RCU_TORTURE_TEST=/d' config
 sed -i '/CONFIG_TORTURE_TEST=/d' config
 
 # 2. システムコール監査・過剰な統計計測・プロファイリングのオーバーヘッドを排除
-sed -i '/CONFIG_AUDIT=/d' config
 sed -i '/CONFIG_PROFILING=/d' config
 sed -i '/CONFIG_CHECKPOINT_RESTORE=/d' config
 sed -i '/CONFIG_KEXEC=/d' config
