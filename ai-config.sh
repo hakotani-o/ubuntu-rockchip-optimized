@@ -1,4 +1,20 @@
 #!/bin/bash
+set -eE
+
+ed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
+sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
+sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
+sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
+sed -i '/^CONFIG_MMC_USHC=/d' config
+sed -i '/^CONFIG_MMC_USDHI6ROL0=/d' config
+sed -i '/^CONFIG_MMC_RICOH_MMC=/d' config
+sed -i '/^CONFIG_MMC_TIFM_SD=/d' config
+sed -i '/^CONFIG_MMC_SPI=/d' config
+sed -i '/^CONFIG_MMC_VIA_SDMMC=/d' config
+sed -i '/^CONFIG_MMC_CB710=/d' config
+sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
+sed -i '/^CONFIG_NET_ACT_IFE=/d' config
+sed -i '/^CONFIG_MTD_RAW_NAND=/d' config
 
 
 sed -i '/_AC97_/d' config
@@ -2539,11 +2555,11 @@ sed -i '/^CONFIG_USB_RTL8150=/d' config
 sed -i '/^CONFIG_USB_NET_ZAURUS=/d' config
 sed -i '/^CONFIG_USB_NET_GL620A=/d' config
 sed -i '/^CONFIG_USB_NET_NET1080=/d' config
-sed -i '/^CONFIG_USB_NET_PLUSB=/d' config/d' config
+sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
 
 # --- [ サブセット機能：丸ごと無効化でOK ] ---
 sed -i '/^CONFIG_USB_NET_CDC_SUBSET=/d' config
-# （これに伴い、以下の=yになっていた項目も自動的に消えます）/d' config
+# （これに伴い、以下の=yになっていた項目も自動的に消えます
 sed -i '/^CONFIG_USB_ALI_M5632=/d' config
 sed -i '/^CONFIG_USB_AN2720=/d' config
 sed -i '/^CONFIG_USB_BELKIN=/d' config
