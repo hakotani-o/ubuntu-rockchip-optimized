@@ -670,8 +670,6 @@ sed -i '/^CONFIG_MARVELL_10G_PHY=/d' config
 
 #------
 sed -i '/^CONFIG_PREEMPT_DYNAMIC=/d' config
-sed -i '/^CONFIG_ARM64_16K_PAGES=y/d' config
-sed -i '/^CONFIG_ARM64_VA_BITS_47=y/d' config
 sed -i '/^CONFIG_KVM=/d' config
 sed -i '/^CONFIG_OCFS2_FS=/d' config
 sed -i '/^CONFIG_GFS2_FS=/d' config
@@ -2418,7 +2416,6 @@ sed -i '/^CONFIG_IIO_TIGHTLOOP_TRIGGER=/d' config
 sed -i '/^CONFIG_IIO_SYSFS_TRIGGER=/d' config
 # end of Triggers - standalone
 
-
 #
 # Digital potentiometers
 # not need
@@ -2436,7 +2433,6 @@ sed -i '/^CONFIG_MCP41010=/d' config
 sed -i '/^CONFIG_TPL0102=/d' config
 # CONFIG_X9250 is not set
 # end of Digital potentiometers
-
 
 #
 # Digital potentiostats
@@ -2481,7 +2477,6 @@ sed -i '/^CONFIG_ZPA2326_SPI=/d' config
 # CONFIG_ADP810 is not set
 # end of Pressure sensors
 
-
 #
 # Lightning sensors
 #
@@ -2512,7 +2507,6 @@ sed -i '/^CONFIG_VL53L0X_I2C=/d' config
 # CONFIG_VL53L1X_I2C is not set
 # CONFIG_AW96103 is not set
 # end of Proximity and distance sensors
-
 
 #
 # Resolver to digital converters
