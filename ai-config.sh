@@ -150,7 +150,7 @@ sed -i '/CONFIG_PCI_ENDPOINT_TEST=/d' config
 # EEPROM support
 sed -i '/CONFIG_EEPROM_MAX6875=/d' config
 sed -i '/CONFIG_EEPROM_93CX6=/d' config
-sed -i '/CONFIG_CB710_CORE =/d' config
+sed -i '/CONFIG_CB710_CORE=/d' config
 sed -i '/CONFIG_CB710_DEBUG_ASSUMPTIONS=/d' config
 # -------------------------------------------------------------------
 
@@ -329,8 +329,7 @@ sed -i '/CONFIG_USB_PWC=/d' config
 sed -i '/CONFIG_USB_S2255=/d' config
 sed -i '/CONFIG_VIDEO_USBTV=/d' config
 
-# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8316・USBオーディオ・NPUは
-完全維持）
+# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8316・USBオーディオ・NPUは完全維持）
 sed -i '/CONFIG_FB_VIRTUAL=/d' config
 sed -i '/CONFIG_SND_MPU401=/d' config
 sed -i '/CONFIG_SND_MTPAV=/d' config
