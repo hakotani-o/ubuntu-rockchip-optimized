@@ -44,7 +44,7 @@ echo "---------------------------------------------------------"
 
 # ==========================================
 # venus-protocol
-# 
+# https://launchpad.net/ubuntu/+source/venus-protocol/1.1.3-1
 # ==========================================
 rm -rf venus-protocol && mkdir venus-protocol && cd venus-protocol
 wget https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/venus-protocol/1.1.3-1/venus-protocol_1.1.3-1.dsc
@@ -117,7 +117,7 @@ cd ..
 
 
 # ==========================================
-# 3. mesa-26.2.4 のビルド (Panthor特化)
+# 3. mesa-26.3.2 のビルド (Panthor特化)
 # ==========================================
 
 WORK_DIR="panthor-mesa-build"
@@ -190,6 +190,6 @@ echo "Freedesktop Mesa ${DETECTED_VERSION}" > /rel.txt
 cd ..
 cp *.deb /
 
-echo "=========== MESA-DEB 26.2.4 完了 ========"
+echo "=========== MESA-DEB 26.3.2 完了 ========"
 ls -l /*.deb /rel.txt
 
