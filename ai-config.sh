@@ -2,6 +2,9 @@
 set -eE
 
 
+sed -i '/^CONFIG_NET_VENDOR_NEBULA_MATRIX=/d' config
+sed -i '/^CONFIG_SND_SOC_RK3288_HDMI_ANALOG=/d' config
+sed -i '/^CONFIG_SND_SOC_RK3399_GRU_SOUND=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
 sed -i '/^CONFIG_MMC_USHC=/d' config
 sed -i '/^CONFIG_MMC_USDHI6ROL0=/d' config
@@ -12,6 +15,16 @@ sed -i '/^CONFIG_MMC_VIA_SDMMC=/d' config
 sed -i '/^CONFIG_MMC_CB710=/d' config
 sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
 sed -i '/^CONFIG_NET_ACT_IFE=/d' config
+sed -i '/^CONFIG_USB_LAN78XX=/d' config
+sed -i '/^CONFIG_VIDEO_CAMERA_LENS=/d' config
+sed -i '/^CONFIG_AUXDISPLAY=/d' config
+sed -i '/^CONFIG_DRM_PANEL_SAMSUNG_S6D7AA0=/d' config
+sed -i '/^CONFIG_BACKLIGHT_LP855X=/d' config
+sed -i '/^CONFIG_BACKLIGHT_ARCXCNN=/d' config
+sed -i '/^CONFIG_ARM_RK3399_DMC_DEVFREQ=/d' config
+sed -i '/^CONFIG_PHY_NXP_PTN3222=/d' config
+sed -i '/^CONFIG_MULTIPLEXER=/d' config
+sed -i '/^CONFIG_MUX_GPIO=/d' config
 
 
 sed -i '/_AC97_/d' config
@@ -118,6 +131,10 @@ sed -i '/CONFIG_SENSORS_TSL2550=/d' config
 sed -i '/CONFIG_SENSORS_BH1770=/d' config
 sed -i '/CONFIG_PCI_ENDPOINT_TEST=/d' config
 
+sed -i '/CONFIG_TIFM_CORE=/d' config
+sed -i '/CONFIG_TIFM_7XX1=/d' config
+sed -i '/CONFIG_ENCLOSURE_SERVICES=/d' config
+
 # EEPROM support
 sed -i '/CONFIG_EEPROM_MAX6875=/d' config
 sed -i '/CONFIG_EEPROM_93CX6=/d' config
@@ -184,6 +201,9 @@ sed -i '/CONFIG_MTD_CFI_UTIL=/d' config
 sed -i '/CONFIG_MTD_PHYSMAP=/d' config
 sed -i '/CONFIG_MTD_RAW_NAND=/d' config
 sed -i '/CONFIG_MTD_NAND_CORE=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC_SW_HAMMING=/d' config
+sed -i '/CONFIG_MTD_NAND_ECC_SW_BCH=/d' config
 sed -i '/CONFIG_MTD_UBI=/d' config
 sed -i '/CONFIG_BLK_DEV_NULL_BLK=/d' config
 sed -i '/CONFIG_BLK_DEV_DRBD=/d' config
@@ -288,7 +308,7 @@ sed -i '/CONFIG_USB_PWC=/d' config
 sed -i '/CONFIG_USB_S2255=/d' config
 sed -i '/CONFIG_VIDEO_USBTV=/d' config
 
-# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8316・USBオーディオ・NPUは完全維持）
+# Framebuffer / Sound の不要ドライバ削減（HDMI音声・ES8328・USBオーディオ・NPUは完全維持）
 sed -i '/CONFIG_FB_VIRTUAL=/d' config
 sed -i '/CONFIG_SND_MPU401=/d' config
 sed -i '/CONFIG_SND_MTPAV=/d' config
@@ -296,7 +316,7 @@ sed -i '/CONFIG_SND_SERIAL_U16550=/d' config
 sed -i '/CONFIG_SND_SOC_LPASS_MACRO_COMMON=/d' config
 sed -i '/CONFIG_SND_SOC_DA7219=/d' config
 sed -i '/CONFIG_SND_SOC_MAX98357A=/d' config
-sed -i '/CONFIG_SND_SOC_ES8328=/d' config
+sed -i '/CONFIG_SND_SOC_ES8316=/d' config
 
 # USB / HID の不要ドライバ削減（DWC3, XHCI, EHCI, Type-C FUSB302, USBシリアルは>完全維持
 sed -i '/CONFIG_USB_MUSB_HDRC=/d' config
@@ -462,6 +482,7 @@ sed -i '/^CONFIG_DRM_SIL_SII8620=/d' config
 sed -i '/^CONFIG_DRM_SII902X=/d' config
 
 # Dont delete CONFIG_DRM_TI_SN65DSI86 build error occurs.
+sed -i '/^CONFIG_DRM_TI_SN65DSI86=/d' config
 ##########CONFIG_DRM_TI_SN65DSI86=
 
 sed -i '/^CONFIG_DRM_BOCHS=/d' config
@@ -760,6 +781,9 @@ sed -i '/^CONFIG_DRM_PANEL_VISIONOX_VTDR6130=/d' config
 sed -i '/^CONFIG_SND_HDA=/d' config
 sed -i '/^CONFIG_SND_HDA_INTEL=/d' config
 sed -i '/^CONFIG_SND_HDA_CORE=/d' config
+sed -i '/^CONFIG_SND_HDA_ACPI=/d' config
+sed -i '/^CONFIG_SND_SOC_HDAC_HDA=/d' config
+sed -i '/^CONFIG_SND_HDA_TEGRA=/d' config
 
 sed -i '/^CONFIG_PCS_XPCS=/d' config
 
@@ -1152,7 +1176,6 @@ sed -i '/^CONFIG_AT803X_PHY=/d' config
 sed -i '/^CONFIG_QSEMI_PHY=/d' config
 sed -i '/^CONFIG_SMSC_PHY=/d' config
 sed -i '/^CONFIG_STE10XP=/d' config
-sed -i '/^CONFIG_MOTORCOMM_PHY=m/d' config
 #
 # WLAN PHY device drivers
 #
@@ -2467,6 +2490,7 @@ sed -i '/^CONFIG_USB_NET_ZAURUS=/d' config
 sed -i '/^CONFIG_USB_NET_GL620A=/d' config
 sed -i '/^CONFIG_USB_NET_NET1080=/d' config
 sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
+sed -i '/^CONFIG_USB_NET_PLUSB=/d' config
 
 # --- [ サブセット機能：丸ごと無効化でOK ] ---
 sed -i '/^CONFIG_USB_NET_CDC_SUBSET=/d' config
@@ -2477,6 +2501,7 @@ sed -i '/^CONFIG_USB_BELKIN=/d' config
 sed -i '/^CONFIG_USB_ARMLINUX=/d' config
 sed -i '/^CONFIG_USB_EPSON2888=/d' config
 sed -i '/^CONFIG_USB_KC2190=/d' config
+sed -i '/^CONFIG_USB_NET_SMSC95XX=/d' config
 
 ##### ----------- PART2 --------------#######
 # ニッチな通信の削除
