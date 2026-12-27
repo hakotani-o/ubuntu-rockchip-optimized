@@ -2,7 +2,6 @@
 set -eE
 
 
-sed -i '/^CONFIG_MICROCHIP_PHY=/d' config
 sed -i '/^CONFIG_MMC_TOSHIBA_PCI=/d' config
 sed -i '/^CONFIG_MMC_USHC=/d' config
 sed -i '/^CONFIG_MMC_USDHI6ROL0=/d' config
@@ -13,25 +12,18 @@ sed -i '/^CONFIG_MMC_VIA_SDMMC=/d' config
 sed -i '/^CONFIG_MMC_CB710=/d' config
 sed -i '/^CONFIG_NET_ACT_SAMPLE=/d' config
 sed -i '/^CONFIG_NET_ACT_IFE=/d' config
-sed -i '/^CONFIG_MTD_RAW_NAND=/d' config
 
 
 sed -i '/_AC97_/d' config
-sed -i '/CONFIG_WLAN_VENDOR_SILABS/d' config
 sed -i '/^CONFIG_INFINIBAND/d' config
 sed -i '/^CONFIG_SND_SOC_FSL_/d' config
-sed -i '/^CONFIG_SND_HDA/d' config
 sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT8912B/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT9611/d' config
 sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC/d' config
 sed -i '/^CONFIG_DRM_TOSHIBA_TC358767/d' config
 sed -i '/^CONFIG_DRM_TI_TFP410/d' config
-# dont delete CONFIG_DRM_TI_SN65DSI86
-#sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
 sed -i '/^CONFIG_DRM_I2C_ADV7511/d' config
-sed -i '/^CONFIG_DRM_BOCHS/d' config
-sed -i '/^CONFIG_DRM_CIRRUS_QEMU/d' config
 sed -i '/^CONFIG_DRM_LIMA/d' config
 
 sed -i '/^CONFIG_BROADCOM_PHY/d' config
@@ -44,17 +36,13 @@ sed -i '/^CONFIG_MICROCHIP_PHY/d' config
 #### Ubuntu need dont delete.
 #### sed -i '/^CONFIG_AUDIT=/d' config
 sed -i '/^CONFIG_DEBUG_LIST=/d' config
-sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DEBUG_MISC=/d' config
 sed -i '/^CONFIG_PM_DEBUG=/d' config
-sed -i '/^CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/^CONFIG_TORTURE_TEST=/d' config
 
 # 2. プロファイリング・仮想化・ダンプ系の不要なフックを削除
 sed -i '/^CONFIG_PROFILING=/d' config
 sed -i '/^CONFIG_CHECKPOINT_RESTORE=/d' config
 sed -i '/^CONFIG_KEXEC=/d' config
-sed -i '/^CONFIG_PARAVIRT=/d' config
 sed -i '/^CONFIG_CGROUP_HUGETLB=/d' config
 sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 
@@ -73,34 +61,19 @@ sed -i '/^CONFIG_ARM64_GCS=/d' config
 sed -i '/CONFIG_CPU_MITIGATIONS=/d' config
 
 # 1. メモリ・プリエンプト・リストの重いデバッグ検査を完全停止（効果絶大）
-sed -i '/CONFIG_DEBUG_VM=/d' config
-sed -i '/CONFIG_DEBUG_VM_PGTABLE=/d' config
-sed -i '/CONFIG_DEBUG_VM_IRQSOFF=/d' config
 sed -i '/CONFIG_DEBUG_PREEMPT=/d' config
-sed -i '/CONFIG_DEBUG_LIST=/d' config
 sed -i '/CONFIG_LIST_HARDENED=/d' config
 sed -i '/CONFIG_SLUB_DEBUG=/d' config
 sed -i '/CONFIG_DYNAMIC_DEBUG=/d' config
-sed -i '/CONFIG_DEBUG_MISC=/d' config
-sed -i '/CONFIG_PM_DEBUG=/d' config
 sed -i '/CONFIG_KGDB=/d' config
 sed -i '/CONFIG_KPROBES=/d' config
 sed -i '/CONFIG_UPROBES=/d' config
 sed -i '/CONFIG_FTRACE=/d' config
 sed -i '/CONFIG_TRACING=/d' config
-sed -i '/CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/CONFIG_TORTURE_TEST=/d' config
 
 # 2. システムコール監査・過剰な統計計測・プロファイリングのオーバーヘッドを排除
-sed -i '/CONFIG_PROFILING=/d' config
-sed -i '/CONFIG_CHECKPOINT_RESTORE=/d' config
-sed -i '/CONFIG_KEXEC=/d' config
 sed -i '/CONFIG_SCHEDSTATS=/d' config
-sed -i '/CONFIG_TASK_DELAY_ACCT=/d' config
-sed -i '/CONFIG_TASK_XACCT=/d' config
-sed -i '/CONFIG_TASK_IO_ACCOUNTING=/d' config
 sed -i '/CONFIG_BSD_PROCESS_ACCT=/d' config
-sed -i '/CONFIG_TASKSTATS=/d' config
 sed -i '/CONFIG_PSI=/d' config
 sed -i '/CONFIG_IRQ_TIME_ACCOUNTING=/d' config
 sed -i '/CONFIG_PARAVIRT=/d' config
@@ -130,7 +103,6 @@ sed -i '/CONFIG_ARCH_XGENE=/d' config
 # 4. 黄金設定（16Kページ・低遅延プリエンプション・1000Hz・性能ガバナー）を適用
 sed -i '/CONFIG_ARM64_4K_PAGES=/d' config
 sed -i '/CONFIG_ARM64_64K_PAGES=/d' config
-sed -i '/CONFIG_PREEMPT_DYNAMIC=/d' config
 
 # 5. （任意）セキュリティ緩和策のオーバーヘッドも解除する場合
 # ./scripts/config --file config -d CPU_MITIGATIONS
@@ -166,7 +138,6 @@ sed -i '/CONFIG_SCSI_SAS_LIBSAS=/d' config
 sed -i '/CONFIG_SCSI_SAS_ATA=/d' config
 sed -i '/CONFIG_SCSI_SAS_HOST_SMP=/d' config
 sed -i '/CONFIG_SCSI_SRP_ATTRS=/d' config
-#(※すでに is not set になっている CONFIG_SCSI_ISCSI_ATTRS もそのまま無効で問題あ>りません)
 
 
 sed -i '/CONFIG_SCSI_LOWLEVEL=/d' config
@@ -248,8 +219,6 @@ sed -i '/CONFIG_NET_FAILOVER=/d' config
 sed -i '/CONFIG_MAC80211_HWSIM=/d' config
 sed -i '/CONFIG_SLIP=/d' config
 sed -i '/CONFIG_RTLWIFI_DEBUG=/d' config
-sed -i '/CONFIG_RTL8180=/d' config
-sed -i '/CONFIG_RTL8187=/d' config
 sed -i '/CONFIG_MDIO_BCM_UNIMAC=/d' config
 sed -i '/CONFIG_IEEE802154_DRIVERS=/d' config
 sed -i '/CONFIG_RTW89_8852CE=/d' config
@@ -260,15 +229,8 @@ sed -i '/CONFIG_RTW88_8822CE=/d' config
 sed -i '/CONFIG_RTW88_8821CU=/d' config
 sed -i '/CONFIG_RTW88_8822BU=/d' config
 # AP6275P などの Broadcom カードを使わないなら親ごと無効化できます
-sed -i '/CONFIG_VMXNET3=/d' config
-sed -i '/CONFIG_NET_FAILOVER=/d' config
-sed -i '/CONFIG_MAC80211_HWSIM=/d' config
-sed -i '/CONFIG_SLIP=/d' config
-sed -i '/CONFIG_RTLWIFI_DEBUG=/d' config
 sed -i '/CONFIG_RTL8180=/d' config
 sed -i '/CONFIG_RTL8187=/d' config
-sed -i '/CONFIG_MDIO_BCM_UNIMAC=/d' config
-sed -i '/CONFIG_IEEE802154_DRIVERS=/d' config
 sed -i '/CONFIG_WLAN_VENDOR_BROADCOM=/d' config
 sed -i '/CONFIG_RTL_CARDS=/d' config
 sed -i '/CONFIG_RTL8XXXU=/d' config
@@ -333,7 +295,6 @@ sed -i '/CONFIG_SND_MTPAV=/d' config
 sed -i '/CONFIG_SND_SERIAL_U16550=/d' config
 sed -i '/CONFIG_SND_SOC_LPASS_MACRO_COMMON=/d' config
 sed -i '/CONFIG_SND_SOC_DA7219=/d' config
-sed -i '/CONFIG_SND_SOC_RT5514=/d' config
 sed -i '/CONFIG_SND_SOC_MAX98357A=/d' config
 sed -i '/CONFIG_SND_SOC_ES8328=/d' config
 
@@ -439,10 +400,8 @@ sed -i '/CONFIG_CRYPTO_TWOFISH=/d' config
 # -------------------------------------------------------------
 
 # config I want to try a new PART 3 2026 11 03 -----------------
-sed -i '/^CONFIG_DEBUG_PREEMPT/d' config
 
 # iotop コマンドなど、プロセスごとの詳細なI/O使用量をリアルタイム表示するツールが一部機能しなくなります。
-sed -i '/^CONFIG_SCHEDSTATS=/d' config
 
 sed -i '/^CONFIG_TASKSTATS=/d' config
 sed -i '/^CONFIG_TASK_DELAY_ACCT=/d' config
@@ -450,19 +409,14 @@ sed -i '/^CONFIG_TASK_XACCT=/d' config
 sed -i '/^CONFIG_TASK_IO_ACCOUNTING=/d' config
 
 # システム全体の負荷を調べるのに必要かもしれない
-sed -i '/^CONFIG_PSI=/d' config
 
-sed -i '/^CONFIG_BSD_PROCESS_ACCT=/d' config
 sed -i '/^CONFIG_BSD_PROCESS_ACCT_V3=/d' config
-sed -i '/^CONFIG_IRQ_TIME_ACCOUNTING=/d' config
 sed -i '/^CONFIG_STACKTRACE=/d' config
 sed -i '/^CONFIG_LOCK_DEBUGGING_SUPPORT=/d' config
 sed -i '/^CONFIG_SCHED_INFO=/d' config
 sed -i '/^CONFIG_DEBUG_VM=/d' config
 sed -i '/^CONFIG_DEBUG_VM_PGTABLE=/d' config
 sed -i '/^CONFIG_DEBUG_VM_IRQSOFF=/d' config
-sed -i '/^CONFIG_SLUB_DEBUG=/d' config
-sed -i '/^CONFIG_KGDB=/d' config
 
 # config I want to try a new PART 3 -----------------
 
@@ -488,7 +442,6 @@ sed -i '/^CONFIG_DP83848_PHY=/d' config
 sed -i '/^CONFIG_DP83867_PHY=/d' config
 sed -i '/^CONFIG_VITESSE_PHY=/d' config
 
-sed -i '/^CONFIG_NET_FAILOVER=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_ST=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_RSI=/d' config
 sed -i '/^CONFIG_WLAN_VENDOR_ATMEL=/d' config
@@ -502,21 +455,15 @@ sed -i '/^CONFIG_GPIO_MAX732X=/d' config
 sed -i '/^CONFIG_ALIM7101_WDT=/d' config
 sed -i '/^CONFIG_I6300ESB_WDT=/d' config
 
-sed -i '/^CONFIG_DRM_LONTIUM_LT8912B=/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611=/d' config
-sed -i '/^CONFIG_DRM_LONTIUM_LT9611UXC=/d' config
 sed -i '/^CONFIG_DRM_NXP_PTN3460=/d' config
 sed -i '/^CONFIG_DRM_PARADE_PS8622=/d' config
 sed -i '/^CONFIG_DRM_PARADE_PS8640=/d' config
 sed -i '/^CONFIG_DRM_SIL_SII8620=/d' config
 sed -i '/^CONFIG_DRM_SII902X=/d' config
-sed -i '/^CONFIG_DRM_TOSHIBA_TC358767=/d' config
-sed -i '/^CONFIG_DRM_TI_TFP410=/d' config
 
 # Dont delete CONFIG_DRM_TI_SN65DSI86 build error occurs.
 ##########CONFIG_DRM_TI_SN65DSI86=
 
-sed -i '/^CONFIG_DRM_I2C_ADV7511=/d' config
 sed -i '/^CONFIG_DRM_BOCHS=/d' config
 sed -i '/^CONFIG_DRM_CIRRUS_QEMU=/d' config
 sed -i '/^CONFIG_FB_SSD1307=/d' config
@@ -595,7 +542,6 @@ sed -i '/^CONFIG_SND_SOC_SGTL5000=/d' config
 sed -i '/^CONFIG_SND_SOC_WM8962=/d' config
 sed -i '/^CONFIG_SND_SOC_WM8978=/d' config
 
-sed -i '/^CONFIG_INFINIBAND=/d' config
 sed -i '/^CONFIG_AD74413R=/d' config
 sed -i '/^CONFIG_IIO_RESCALE=/d' config
 sed -i '/^CONFIG_AD8366=/d' config
@@ -638,7 +584,6 @@ sed -i '/^CONFIG_SND_SOC_FSL_MICFIL=/d' config
 sed -i '/^CONFIG_SND_SOC_FSL_EASRC=/d' config
 # CONFIG_SND_SOC_FSL_XCVR is not set
 sed -i '/^CONFIG_SND_SOC_FSL_UTILS=/d' config
-sed -i '/^CONFIG_SND_SOC_IMX_AUDMUX=/d' config
 # end of Freescale
 
 #
@@ -667,47 +612,29 @@ sed -i '/^CONFIG_MARVELL_10G_PHY=/d' config
 
 #------
 sed -i '/^CONFIG_PREEMPT_DYNAMIC=/d' config
-sed -i '/^CONFIG_KVM=/d' config
 sed -i '/^CONFIG_OCFS2_FS=/d' config
 sed -i '/^CONFIG_GFS2_FS=/d' config
 sed -i '/^CONFIG_DEBUG_KERNEL=/d' config
 sed -i '/^CONFIG_CEPH_FS=/d' config
 sed -i '/^CONFIG_MD=/d' config
-sed -i '/^CONFIG_FTRACE=/d' config
-sed -i '/^CONFIG_KPROBES=/d' config
 sed -i '/^CONFIG_MAGIC_SYSRQ=/d' config
 
 # config I want to try a new PART 4  -----------------
 
 
 # config I want to try a new PART 5 SOKO -----------------
-sed -i '/^CONFIG_ACPI=/d' config
-sed -i '/^CONFIG_AUDIT=/d' config
-sed -i '/^CONFIG_DEBUG_LIST=/d' config
-sed -i '/^CONFIG_DYNAMIC_DEBUG=/d' config
 sed -i '/^CONFIG_DYNAMIC_DEBUG_CORE=/d' config
-sed -i '/^CONFIG_DEBUG_MISC=/d' config
 sed -i '/^CONFIG_TORTURE_TEST=/d' config
 sed -i '/^CONFIG_RCU_TORTURE_TEST=/d' config
-sed -i '/^CONFIG_CHECKPOINT_RESTORE=/d' config
-sed -i '/^CONFIG_PROFILING=/d' config
 sed -i '/^CONFIG_PERF_EVENTS=/d' config
-sed -i '/^CONFIG_CGROUP_HUGETLB=/d' config
-sed -i '/^CONFIG_CGROUP_RDMA=/d' config
 sed -i '/^CONFIG_RD_BZIP2=/d' config
 sed -i '/^CONFIG_RD_LZMA=/d' config
 sed -i '/^CONFIG_RD_XZ=/d' config
 sed -i '/^CONFIG_RD_LZO=/d' config
 sed -i '/^CONFIG_RD_LZ4=/d' config
-sed -i '/^CONFIG_CPU_MITIGATIONS=/d' config
-sed -i '/^CONFIG_PM_DEBUG=/d' config
 sed -i '/^CONFIG_PM_TEST_SUSPEND=/d' config
 sed -i '/^CONFIG_PM_SLEEP_DEBUG=/d' config
-sed -i '/^CONFIG_PARAVIRT=/d' config
 sed -i '/^CONFIG_PARAVIRT_TIME_ACCOUNTING=/d' config
-sed -i '/^CONFIG_ARM64_MTE=/d' config
-sed -i '/^CONFIG_ARM64_SME=/d' config
-sed -i '/^CONFIG_ARM64_GCS=/d' config
 
 # config I want to try a new PART 5 SOKO -----------------
 
@@ -938,7 +865,6 @@ sed -i '/^CONFIG_DVB_STB0899=/d' config
 sed -i '/^CONFIG_DVB_STB6100=/d' config
 sed -i '/^CONFIG_DVB_STV090x=/d' config
 sed -i '/^CONFIG_DVB_STV0910=/d' config
-sed -i '/^CONFIG_DVB_STV6110x=/d' config
 sed -i '/^CONFIG_DVB_STV6111=/d' config
 sed -i '/^CONFIG_DVB_DRXK=/d' config
 sed -i '/^CONFIG_DVB_MN88472=/d' config
@@ -1396,7 +1322,6 @@ sed -i '/^CONFIG_SSB_DRIVER_PCICORE_POSSIBLE=/d' config
 sed -i '/^CONFIG_SSB_DRIVER_PCICORE=/d' config
 sed -i '/^CONFIG_SSB_DRIVER_GPIO=/d' config
 sed -i '/^CONFIG_BCMA_POSSIBLE=/d' config
-sed -i '/^CONFIG_BCMA=/d' config
 sed -i '/^CONFIG_BCMA_BLOCKIO=/d' config
 sed -i '/^CONFIG_BCMA_HOST_PCI_POSSIBLE=/d' config
 sed -i '/^CONFIG_BCMA_HOST_PCI=/d' config
