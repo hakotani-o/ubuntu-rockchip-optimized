@@ -196,8 +196,6 @@ sed -i '/CONFIG_PCI_PWRCTRL_TC9563=/d' config
 #ZRAM の補強
 # • CONFIG_ZRAM_BACKEND_ZSTD=y（高圧縮・現代の Linux ディストリの標準）
 # • CONFIG_ZRAM_BACKEND_LZ4=y（超低遅延・高速）
-sed -i '/CONFIG_ZRAM_BACKEND_ZSTD=/d' config
-sed -i '/CONFIG_ZRAM_BACKEND_LZ4=/d' config
 sed -i '/CONFIG_VEXPRESS_CONFIG=/d' config
 sed -i '/CONFIG_MHI_BUS=/d' config
 sed -i '/CONFIG_MHI_BUS_PCI_GENERIC=/d' config
