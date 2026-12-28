@@ -76,6 +76,7 @@ jobs:
             Mesa バージョン: ${{ steps.mesa.outputs.release_mesa_info }}
             ---
             Kernel 7.4.0 2026-12-28
+            CMA 256 -> 512
             ---
             Kernel and Mesa upgrade 2026-11-26
             ---
