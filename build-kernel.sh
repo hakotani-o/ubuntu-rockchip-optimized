@@ -25,8 +25,8 @@ patch -p1 -i /hym8563.patch
 cp /my-add.txt .
 wget https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/refs/heads/master/core/linux-aarch64/config
 
-# dont delete CONFIG_DRM_TI_SN65DSI86
-#sed -i '/^CONFIG_DRM_TI_SN65DSI86/d' config
+cp /ai-config.sh .
+./ai-config.sh
 
 #make defconfig
 ./scripts/kconfig/merge_config.sh -m config ./my-add.txt
