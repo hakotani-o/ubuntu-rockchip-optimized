@@ -480,11 +480,7 @@ sed -i '/^CONFIG_DRM_PARADE_PS8622=/d' config
 sed -i '/^CONFIG_DRM_PARADE_PS8640=/d' config
 sed -i '/^CONFIG_DRM_SIL_SII8620=/d' config
 sed -i '/^CONFIG_DRM_SII902X=/d' config
-
-# Dont delete CONFIG_DRM_TI_SN65DSI86 build error occurs.
 sed -i '/^CONFIG_DRM_TI_SN65DSI86=/d' config
-##########CONFIG_DRM_TI_SN65DSI86=
-
 sed -i '/^CONFIG_DRM_BOCHS=/d' config
 sed -i '/^CONFIG_DRM_CIRRUS_QEMU=/d' config
 sed -i '/^CONFIG_FB_SSD1307=/d' config
@@ -1403,6 +1399,7 @@ sed -i '/^CONFIG_RC_CORE=/d' config
 sed -i '/^CONFIG_MEDIA_CEC_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_SUBDRV_AUTOSELECT=/d' config
 
+sed -i '/^CONFIG_MEDIA_CAMERA_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_ANALOG_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_DIGITAL_TV_SUPPORT=/d' config
 sed -i '/^CONFIG_MEDIA_RADIO_SUPPORT=/d' config
