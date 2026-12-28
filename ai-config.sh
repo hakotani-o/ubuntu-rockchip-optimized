@@ -122,7 +122,6 @@ sed -i '/CONFIG_ARM64_64K_PAGES=/d' config
 
 # ----------------------------------------------------------------
 # Misc devices
-(※すでに is not set になっている HMC6352、DS1682、LATTICE_ECP3_CONFIG、DW_XDATA_PCIE もそのまま無効で問題ありません)
 
 sed -i '/CONFIG_APDS9802ALS=/d' config
 sed -i '/CONFIG_ISL29003=/d' config
