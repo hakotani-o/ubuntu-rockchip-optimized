@@ -41,6 +41,7 @@ cd ..
 echo "------------------ LIBDRM 2.4.134 -----------------------"
 ls -l /*libdrm*.deb
 echo "---------------------------------------------------------"
+rm -rf libdrm-build
 
 # ==========================================
 # venus-protocol
@@ -62,7 +63,7 @@ cd ..
 dpkg -i venus-protocol-dev_1.1.3-1_arm64.deb
 cp venus-protocol-dev_1.1.3-1_arm64.deb /
 cd ..
-
+rm -rf venus-protocol
 
 
 # ==========================================
@@ -88,7 +89,7 @@ cd ..
 dpkg -i libwayland-*_1.25.0-2_arm64.deb
 cp libwayland-*_1.25.0-2_arm64.deb /
 cd ..
-
+rm -rf wayland
 
 
 # ==========================================
@@ -114,7 +115,7 @@ cd ..
 dpkg -i wayland-protocols_1.50-1_all.deb
 cp wayland-protocols_1.50-1_all.deb /
 cd ..
-
+rm -rf wayland-protocol
 
 # ==========================================
 # 3. mesa-26.3.2 のビルド (Panthor特化)
