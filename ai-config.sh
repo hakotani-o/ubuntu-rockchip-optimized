@@ -1,6 +1,31 @@
 #!/bin/bash
 set -eE
 
+sed -i '/^CONFIG_IIO_BUFFER_CB=/d' config
+sed -i '/^CONFIG_IIO_BUFFER_DMA=/d' config
+sed -i '/^CONFIG_IIO_BUFFER_DMAENGINE=/d' config
+sed -i '/^CONFIG_IIO_BUFFER_HW_CONSUMER=/d' config
+sed -i '/^CONFIG_IIO_CONFIGFS=/d' config
+sed -i '/^CONFIG_IIO_SW_DEVICE=/d' config
+sed -i '/^CONFIG_IIO_SW_TRIGGER=/d' config
+sed -i '/^CONFIG_IIO_TRIGGERED_EVENT=/d' config
+sed -i '/^CONFIG_IIO_SCMI=/d' config
+sed -i '/^CONFIG_IIO_MUX=/d' config
+
+sed -i '/^CONFIG_SND_SOC_LPASS_WSA_MACRO=/d' config
+sed -i '/^CONFIG_SND_SOC_LPASS_VA_MACRO=/d' config
+sed -i '/^CONFIG_SND_SOC_LPASS_RX_MACRO=/d' config
+sed -i '/^CONFIG_SND_SOC_LPASS_TX_MACRO=/d' config
+
+
+sed -i '/^CONFIG_SND_USB_POD=/d' config
+sed -i '/^CONFIG_SND_USB_PODHD=/d' config
+sed -i '/^CONFIG_SND_USB_TONEPORT=/d' config
+sed -i '/^CONFIG_SND_USB_VARIAX=/d' config
+sed -i '/^CONFIG_SND_USB_LINE6=/d' config
+
+#--------- add 2026-12-31 ----------------------------#
+
 sed -i '/^CONFIG_DP83640_PHY=/d' config
 sed -i '/^CONFIG_PPS_CLIENT_LDISC=/d' config
 sed -i '/^CONFIG_PPS_CLIENT_GPIO=/d' config
